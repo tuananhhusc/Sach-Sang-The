@@ -1,26 +1,138 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --parchment: #FDFBF7;
+  --parchment-dark: #F5F0E8;
+  --marian-blue: #1D3354;
+  --marian-blue-light: #2A4A73;
+  --liturgical-red: #7A1C1C;
+  --vatican-gold: #D4AF37;
+  --vatican-gold-light: #E8CC6A;
+  --text-body: #2D2B27;
+  --text-muted: #5C5A55;
+  --border-light: #E5DFD3;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --color-parchment: var(--parchment);
+  --color-parchment-dark: var(--parchment-dark);
+  --color-marian-blue: var(--marian-blue);
+  --color-marian-blue-light: var(--marian-blue-light);
+  --color-liturgical-red: var(--liturgical-red);
+  --color-vatican-gold: var(--vatican-gold);
+  --color-vatican-gold-light: var(--vatican-gold-light);
+  --color-text-body: var(--text-body);
+  --color-text-muted: var(--text-muted);
+  --color-border-light: var(--border-light);
+  --font-heading: 'Playfair Display', serif;
+  --font-body: 'Lora', serif;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--parchment);
+  color: var(--text-body);
+  font-family: var(--font-body);
+  line-height: 1.8;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-heading);
+  color: var(--marian-blue);
+  line-height: 1.3;
+}
+
+/* Citation superscripts */
+sup.citation {
+  font-size: 0.65em;
+  font-weight: 600;
+  color: var(--liturgical-red);
+  cursor: pointer;
+  transition: color 0.2s ease;
+  margin-left: 1px;
+}
+
+sup.citation:hover {
+  color: var(--vatican-gold);
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--parchment-dark);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--vatican-gold);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--marian-blue);
+}
+
+/* Gold divider */
+.gold-divider {
+  height: 2px;
+  background: linear-gradient(90deg, transparent 0%, var(--vatican-gold) 20%, var(--vatican-gold) 80%, transparent 100%);
+}
+
+/* Smooth scroll */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 2rem;
+}
+
+/* Selection color */
+::selection {
+  background-color: rgba(212, 175, 55, 0.25);
+  color: var(--marian-blue);
+}
+
+/* APA References Hanging Indent */
+.hanging-indent {
+  padding-left: 2rem;
+  text-indent: -2rem;
+}
+
+/* Print Styles */
+@media print {
+  @page {
+    margin: 2cm;
+  }
+
+  body {
+    background: white !important;
+    color: black !important;
+  }
+
+  .gold-divider {
+    background: black !important;
+    height: 1px !important;
+  }
+
+  aside,
+  button,
+  footer {
+    display: none !important;
+  }
+
+  a {
+    color: black !important;
+    text-decoration: none !important;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  th,
+  td {
+    color: black !important;
+  }
 }
